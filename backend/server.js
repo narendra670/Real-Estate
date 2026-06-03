@@ -12,7 +12,7 @@ const app = express();
 
 connectDB();
 
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000').split(',');
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3001').split(',');
 
 app.use(cors({
   origin: (origin, callback) => {
