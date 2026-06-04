@@ -12,11 +12,12 @@ const app = express();
 
 connectDB();
 
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3001').split(',');
+const allowedOrigins = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : [];
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow all origins if FRONTEND_URL is not set, or if origin matches
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
